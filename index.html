@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger King App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="bg-deco"></div>
+
+  <div class="phone">
+
+    <!-- ═══ PANTALLA 1: INICIO ═══ -->
+    <div class="screen active" id="s1">
+      <div class="status-bar">
+        <div class="notch"></div>
+        <span style="margin-left:8px">9:41</span>
+        <span style="margin-right:8px">●●● 100%</span>
+      </div>
+      <div class="home-hero">
+        <div class="home-tagline">menu / recomendados / combos</div>
+        <div class="bk-logo">Burger <span>King</span></div>
+        <div class="home-question">¿Qué quieres hoy?</div>
+        <button class="btn-primary" onclick="goTo('s2')">Pedir ahora</button>
+      </div>
+      <div class="delivery-opts">
+        <div class="delivery-opt selected" onclick="selectDelivery(this)">
+          <div class="icon">🏪</div>
+          <div class="label">Pick Up</div>
+        </div>
+        <div class="delivery-opt" onclick="selectDelivery(this)">
+          <div class="icon">🛵</div>
+          <div class="label">Delivery</div>
+        </div>
+      </div>
+      <div class="promos-section">
+        <h3>Promos / Banners</h3>
+        <div class="promo-cards">
+          <div class="promo-card" style="background:#D62300">
+            <div class="bg">🍔</div>
+            <div class="label-overlay">2x1 Whopper</div>
+          </div>
+          <div class="promo-card" style="background:#3D2B1F">
+            <div class="bg">🍟</div>
+            <div class="label-overlay">Papas XL $39</div>
+          </div>
+          <div class="promo-card" style="background:#F5A623">
+            <div class="bg">🥤</div>
+            <div class="label-overlay">Refresco gratis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PANTALLA 2: MENÚ ═══ -->
+    <div class="screen" id="s2">
+      <div class="status-bar">
+        <div class="notch"></div>
+        <span style="margin-left:8px">9:41</span>
+        <span style="margin-right:8px">●●● 100%</span>
+      </div>
+      <div class="nav-bar">
+        <button class="back-btn" onclick="goBack('s1')">←</button>
+        <h2>Menú</h2>
+        <button class="cart-icon" onclick="goTo('s4')">🛒<span class="cart-badge">2</span></button>
+      </div>
+      <div class="search-bar">🔍 <span>Buscar...</span></div>
+      <div class="section-title">Recomendados</div>
+      <div class="combos-row">
+        <div class="combo-card" onclick="goTo('s3')">
+          <div class="img">🍔</div>
+          <div class="info">
+            <div class="name">Combo 1</div>
+            <div class="price">$129</div>
+          </div>
+        </div>
+        <div class="combo-card" onclick="goTo('s3')">
+          <div class="img">🍗</div>
+          <div class="info">
+            <div class="name">Combo 2</div>
+            <div class="price">$109</div>
+          </div>
+        </div>
+        <div class="combo-card" onclick="goTo('s3')">
+          <div class="img">🌮</div>
+          <div class="info">
+            <div class="name">Combo 3</div>
+            <div class="price">$99</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-categories">
+        <div class="cat-item" onclick="goTo('s3')">
+          <span class="cat-icon">🍔</span>
+          <span class="cat-name">Hamburguesas</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="cat-item" onclick="goTo('s3')">
+          <span class="cat-icon">🥗</span>
+          <span class="cat-name">Combos</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="cat-item" onclick="goTo('s3')">
+          <span class="cat-icon">🥤</span>
+          <span class="cat-name">Bebidas</span>
+          <span class="arrow">›</span>
+        </div>
+        <div class="cat-item" onclick="goTo('s3')">
+          <span class="cat-icon">🍰</span>
+          <span class="cat-name">Postres</span>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+      <div class="cart-bar" onclick="goTo('s4')">
+        <div class="cart-count">2</div>
+        <div class="cart-text">Ver carrito</div>
+        <div class="cart-price">$197</div>
+      </div>
+    </div>
+
+    <!-- ═══ PANTALLA 3: DETALLE PRODUCTO ═══ -->
+    <div class="screen" id="s3">
+      <div class="status-bar status-bar--overlay">
+        <div class="notch"></div>
+        <button onclick="goBack('s2')" class="back-btn back-btn--white">←</button>
+        <span style="margin-right:8px; color:#fff">●●● 100%</span>
+      </div>
+      <div class="product-img">
+        🍔
+        <div class="price-badge">$129</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Whopper</div>
+        <div class="customize-title">Personalizar</div>
+        <div class="option-row">
+          <span class="opt-name">Cebolla</span>
+          <div class="toggle-group">
+            <button class="toggle-btn active" onclick="toggleOpt(this)">Sí</button>
+            <button class="toggle-btn" onclick="toggleOpt(this)">No</button>
+          </div>
+        </div>
+        <div class="option-row">
+          <span class="opt-name">Extra queso</span>
+          <div class="toggle-group">
+            <button class="toggle-btn" onclick="toggleOpt(this)">Sí</button>
+            <button class="toggle-btn active" onclick="toggleOpt(this)">No</button>
+          </div>
+        </div>
+        <div class="qty-control">
+          <span class="qty-label">Cantidad</span>
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-num" id="qty">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <button class="add-btn" onclick="goTo('s4')">Agregar — $129</button>
+      </div>
+    </div>
+
+    <!-- ═══ PANTALLA 4: CARRITO ═══ -->
+    <div class="screen" id="s4">
+      <div class="status-bar">
+        <div class="notch"></div>
+        <span style="margin-left:8px">9:41</span>
+        <span style="margin-right:8px">●●● 100%</span>
+      </div>
+      <div class="nav-bar">
+        <button class="back-btn" onclick="goBack('s2')">←</button>
+        <h2>Carrito 🛒</h2>
+      </div>
+      <div class="cart-items">
+        <div class="cart-item">
+          <span class="item-icon">🍔</span>
+          <div class="item-info">
+            <div class="item-name">Whopper</div>
+            <div class="item-qty">× 1</div>
+          </div>
+          <div class="item-price">$129</div>
+        </div>
+        <div class="cart-item">
+          <span class="item-icon">🍟</span>
+          <div class="item-info">
+            <div class="item-name">Papas</div>
+            <div class="item-qty">× 1</div>
+          </div>
+          <div class="item-price">$49</div>
+        </div>
+        <div class="cart-item">
+          <span class="item-icon">🥤</span>
+          <div class="item-info">
+            <div class="item-name">Refresco</div>
+            <div class="item-qty">× 1</div>
+          </div>
+          <div class="item-price">$19</div>
+        </div>
+      </div>
+      <div class="cart-total">
+        <span class="label">Total</span>
+        <span class="amount">$197</span>
+      </div>
+      <button class="confirm-btn confirm-btn--margin" onclick="goTo('s5')">Pagar →</button>
+    </div>
+
+    <!-- ═══ PANTALLA 5: PAGO ═══ -->
+    <div class="screen" id="s5">
+      <div class="status-bar">
+        <div class="notch"></div>
+        <span style="margin-left:8px">9:41</span>
+        <span style="margin-right:8px">●●● 100%</span>
+      </div>
+      <div class="nav-bar">
+        <button class="back-btn" onclick="goBack('s4')">←</button>
+        <h2>Pago</h2>
+      </div>
+      <div class="pay-section">
+        <div class="pay-title">Método de pago</div>
+        <div class="pay-option selected">
+          <span class="pay-icon">💳</span>
+          <div class="pay-info">
+            <div class="pay-name">Tarjeta</div>
+            <div class="pay-detail">•••• •••• •••• 1289</div>
+          </div>
+          <span class="pay-check">✓</span>
+        </div>
+        <div class="add-link">＋ Agregar tarjeta</div>
+        <div class="pay-title pay-title--top">Dirección</div>
+        <div class="address-box">
+          <div class="addr-label">Entrega en</div>
+          <div class="addr-value">🏠 Casa</div>
+        </div>
+      </div>
+      <div class="pay-total">
+        <span class="label">Total</span>
+        <span class="amount">$197</span>
+      </div>
+      <button class="confirm-btn" onclick="goTo('s6')">Confirmar pedido →</button>
+    </div>
+
+    <!-- ═══ PANTALLA 6: CONFIRMACIÓN ═══ -->
+    <div class="screen screen--center" id="s6">
+      <div class="status-bar">
+        <div class="notch"></div>
+        <span style="margin-left:8px">9:41</span>
+        <span style="margin-right:8px">●●● 100%</span>
+      </div>
+      <div class="confirm-icon">✓</div>
+      <div class="confirm-title">Pedido confirmado</div>
+      <div class="confirm-sub">Tu orden está siendo preparada con fuego real 🔥</div>
+      <div class="time-box">
+        <div class="time-label">Tiempo estimado</div>
+        <div class="time-value">15 – 20 min</div>
+      </div>
+      <div class="order-summary-mini">
+        <div class="osm-item"><span>Whopper</span><span class="osm-price">$129</span></div>
+        <div class="osm-item"><span>Papas</span><span class="osm-price">$49</span></div>
+        <div class="osm-item"><span>Refresco</span><span class="osm-price">$19</span></div>
+        <div class="osm-item osm-item--total"><span>Total</span><span class="osm-price">$197</span></div>
+      </div>
+      <div class="action-btns">
+        <button class="btn-outline btn-outline--dark">Ver pedido</button>
+        <button class="btn-outline" onclick="goBack('s1')">Volver al inicio</button>
+      </div>
+    </div>
+
+  </div><!-- /phone -->
+
+  <script src="app.js"></script>
+</body>
+</html>
